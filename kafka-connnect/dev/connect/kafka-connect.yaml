@@ -1,0 +1,110 @@
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaConnect
+metadata:
+  name: kafka-connect-cluster-data
+  namespace: kafka-project
+  annotations:
+    strimzi.io/use-connector-resources: "true"
+spec:
+  version: 4.0.0
+  replicas: 1
+  bootstrapServers: kafka-cluster-kafka-bootstrap.kafka-project:9092
+  image: localhost:30002/kafka-project/kafka-cdc:1.0
+  template:
+    pod:
+      imagePullSecrets:
+        - name: kafka-project-image-secret #from vault
+  config:
+    errors.tolerance: all
+    group.id: kafka-connect-cluster
+    offset.storage.topic: kafka-connect-offsets
+    config.storage.topic: kafka-connect-configs
+    status.storage.topic: kafka-connect-status
+    key.converter: io.confluent.connect.avro.AvroConverter
+    value.converter: io.confluent.connect.avro.AvroConverter
+    key.converter.schemas.enable: true
+    value.converter.schemas.enable: true
+    # replication factor: -1 = use broker default
+    config.storage.replication.factor: -1
+    offset.storage.replication.factor: -1
+    status.storage.replication.factor: -1
+
+    # ✅ Kafka 4.0 ยังรองรับค่าเหล่านี้
+    message.max.bytes: 2200000
+    replica.fetch.max.bytes: 2200000
+
+    # config providers
+    config.providers: env
+    config.providers.env.class: io.strimzi.kafka.EnvVarConfigProvider
+  externalConfiguration:
+    env:
+      - name: variable_1
+        valueFrom:
+          secretKeyRef:
+            name: kafka-project-secret
+            key: variable_1
+      - name: variable_2
+        valueFrom:
+          secretKeyRef:
+            name: kafka-project-secret
+            key: variable_2
+      - name: variable_3
+        valueFrom:
+          secretKeyRef:
+            name: kafka-project-secret
+            key: variable_3
+      - name: variable_4
+        valueFrom:
+          secretKeyRef:
+            name: kafka-project-secret
+            key: variable_4
+      - name: variable_5
+        valueFrom:
+          secretKeyRef:
+            name: kafka-project-secret
+            key: variable_5
+      - name: variable_6
+        valueFrom:
+          secretKeyRef:
+            name: kafka-project-secret
+            key: variable_6
+      - name: variable_7
+        valueFrom:
+          secretKeyRef:
+            name: kafka-project-secret
+            key: variable_7
+      - name: variable_8
+        valueFrom:
+          secretKeyRef:
+            name: kafka-project-secret
+            key: variable_8
+      - name: variable_9
+        valueFrom:
+          secretKeyRef:
+            name: kafka-project-secret
+            key: variable_9
+      - name: variable_10
+        valueFrom:
+          secretKeyRef:
+            name: kafka-project-secret
+            key: variable_10
+      - name: variable_11
+        valueFrom:
+          secretKeyRef:
+            name: kafka-project-secret
+            key: variable_11
+      - name: variable_12
+        valueFrom:
+          secretKeyRef:
+            name: kafka-project-secret
+            key: variable_12
+      - name: variable_13
+        valueFrom:
+          secretKeyRef:
+            name: kafka-project-secret
+            key: variable_13
+      - name: variable_14
+        valueFrom:
+          secretKeyRef:
+            name: kafka-project-secret
+            key: variable_14

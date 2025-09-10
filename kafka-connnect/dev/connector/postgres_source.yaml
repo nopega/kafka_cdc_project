@@ -1,0 +1,54 @@
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaConnector
+metadata:
+  labels:
+    strimzi.io/cluster: kafka-connect-cluster-data
+  name: name_1
+  namespace: kafka-project
+spec:
+  class: io.debezium.connector.postgresql.PostgresConnector
+  config:
+    database.hostname: ${env:variable_1}
+    database.user: ${env:variable_2}
+    database.password: ${env:variable_3}
+    database.dbname: "dbase_1"
+    slot.name: "slot_name_1"
+    table.include.list: "schema_1.table_1"
+    topic.prefix: "dev.connector.dbase_1
+    plugin.name: "pgoutput"
+    snapshot.mode: initial
+    key.converter: io.confluent.connect.avro.AvroConverter
+    key.converter.schema.registry.url: http://kafka-schema-registry-cp-schema-registry.kafka-data:8081
+    key.converter.schemas.enable: "true" 
+    value.converter: io.confluent.connect.avro.AvroConverter
+    value.converter.schema.registry.url: http://kafka-schema-registry-cp-schema-registry.kafka-data:8081
+    value.converter.schemas.enable: "true"
+    heartbeat.interval.ms: 60000
+---
+
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaConnector
+metadata:
+  labels:
+    strimzi.io/cluster: kafka-connect-cluster-data
+  name: name_2
+  namespace: kafka-project
+spec:
+  class: io.debezium.connector.postgresql.PostgresConnector
+  config:
+    database.hostname: ${env:variable_4}
+    database.user: ${env:variable_5}
+    database.password: ${env:variable_6}
+    database.dbname: "dbase_2"
+    slot.name: "slot_name_2"
+    table.include.list: "schema_2.table_2
+    topic.prefix: "dev.connector.dbase_2
+    plugin.name: "pgoutput"
+    snapshot.mode: initial
+    key.converter: io.confluent.connect.avro.AvroConverter
+    key.converter.schema.registry.url: http://kafka-schema-registry-cp-schema-registry.kafka-project:8081
+    key.converter.schemas.enable: "true" 
+    value.converter: io.confluent.connect.avro.AvroConverter
+    value.converter.schema.registry.url: http://kafka-schema-registry-cp-schema-registry.kafka-project:8081
+    value.converter.schemas.enable: "true"
+    heartbeat.interval.ms: 60000
